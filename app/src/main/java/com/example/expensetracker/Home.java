@@ -27,9 +27,8 @@ public class Home extends Navbar {
     RecyclerView transactionRV;
 
     String[] nameArray = {"Food and Drinks","Groceries","Salary","Transport","Fuel","Shopping","Bills and Utilities","Rent","Entertainment","Health","Education","Travel","Investments","Insurance","Subscriptions","Personal Care","Gifts and Donations","Others"};
-    int[] imageArray = {R.drawable.ic_bills,R.drawable.ic_bills,R.drawable.ic_bills,R.drawable.ic_bills,R.drawable.ic_bills,R.drawable.ic_bills,
-            R.drawable.ic_bills,R.drawable.ic_bills,R.drawable.ic_bills,R.drawable.ic_bills,R.drawable.ic_bills,R.drawable.ic_bills,
-            R.drawable.ic_bills,R.drawable.ic_bills,R.drawable.ic_bills,R.drawable.ic_bills,R.drawable.ic_bills,R.drawable.ic_bills};
+    int[] imageArray = {R.drawable.food_and_drink,R.drawable.groceries,R.drawable.salary,R.drawable.transport,R.drawable.fuel,R.drawable.shopping_cart,
+            R.drawable.bill,R.drawable.rent,R.drawable.entertainment,R.drawable.health,R.drawable.education,R.drawable.travel,R.drawable.investments,R.drawable.insurance,R.drawable.subscribe,R.drawable.personal_care,R.drawable.ic_bills,R.drawable.other};
     ArrayList<TransactionList> arrayList;
 
     @Override

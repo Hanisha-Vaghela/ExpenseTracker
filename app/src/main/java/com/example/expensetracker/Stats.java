@@ -504,10 +504,14 @@ public class Stats extends Navbar {
         piechartExpense.setHoleRadius(45f);
         piechartExpense.setTransparentCircleRadius(50f);
         piechartExpense.getLegend().setEnabled(true);
-        piechartExpense.getLegend().setTextColor(ContextCompat.getColor(this, R.color.black));
-        piechartExpense.setEntryLabelColor(ContextCompat.getColor(this, R.color.black));
+//        piechartExpense.getLegend().setTextColor(ContextCompat.getColor(this, R.color.black));
+//        piechartExpense.setEntryLabelColor(ContextCompat.getColor(this, R.color.black));
         piechartExpense.animateY(1000);
         piechartExpense.invalidate();
+
+        piechartExpense.setHoleColor(ContextCompat.getColor(this, R.color.surface));
+        piechartExpense.getLegend().setTextColor(ContextCompat.getColor(this, R.color.text_primary));
+        piechartExpense.setEntryLabelColor(ContextCompat.getColor(this, R.color.text_primary));
     }
 
     private void showIncomePieChart() {
@@ -544,10 +548,13 @@ public class Stats extends Navbar {
         piechartIncome.setHoleRadius(45f);
         piechartIncome.setTransparentCircleRadius(50f);
         piechartIncome.getLegend().setEnabled(true);
-        piechartIncome.getLegend().setTextColor(ContextCompat.getColor(this, R.color.black));
-        piechartIncome.setEntryLabelColor(ContextCompat.getColor(this, R.color.black));
+//        piechartIncome.getLegend().setTextColor(ContextCompat.getColor(this, R.color.black));
+//        piechartIncome.setEntryLabelColor(ContextCompat.getColor(this, R.color.black));
         piechartIncome.animateY(1000);
         piechartIncome.invalidate();
+        piechartIncome.setHoleColor(ContextCompat.getColor(this, R.color.surface));
+        piechartIncome.getLegend().setTextColor(ContextCompat.getColor(this, R.color.text_primary));
+        piechartIncome.setEntryLabelColor(ContextCompat.getColor(this, R.color.text_primary));
     }
 
 

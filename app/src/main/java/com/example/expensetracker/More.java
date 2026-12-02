@@ -1,6 +1,8 @@
 
 package com.example.expensetracker;
 
+import static com.example.expensetracker.DarkMode.setDarkMode;
+
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.database.sqlite.SQLiteDatabase;
@@ -86,11 +88,14 @@ public class More extends Navbar {
         loadTimeFormat();
         loadDarkMode();
 
+
         // Edit Profile
 //        btnEditProfile.setOnClickListener(v -> editProfile());
 
         // Dark Mode
         switchDark.setOnCheckedChangeListener((buttonView, isChecked) -> {
+            DarkMode.setDarkMode(this,isChecked);
+
 
             sp.edit()
                     .putBoolean("darkMode", isChecked)
@@ -103,7 +108,9 @@ public class More extends Navbar {
                 AppCompatDelegate.setDefaultNightMode(
                         AppCompatDelegate.MODE_NIGHT_NO);
             }
+
         });
+
 
         // Week Start
         rowWeekStart.setOnClickListener(v -> selectWeekStart());
@@ -198,8 +205,8 @@ public class More extends Navbar {
     // Load Dark Mode
     private void loadDarkMode() {
 
-        boolean isDark = sp.getBoolean("darkMode", false);
-
-        switchDark.setChecked(isDark);
+//        boolean isDark = sp.getBoolean("darkMode", false);
+        switchDark.setChecked(DarkMode.isDark(this));
+//        switchDark.setChecked(isDark);
     }
 }

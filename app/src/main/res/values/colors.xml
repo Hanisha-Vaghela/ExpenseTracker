@@ -9,4 +9,12 @@
     <color name="screen_bg">#F5F8F9</color>
     <color name="income_green">#388E65</color>
     <color name="expense_red">#D46B6B</color>
+
+<!--    theme-->
+
+    <color name="surface">#FFFFFF</color>
+    <color name="text_primary">#000000</color>
+    <color name="card_stroke">#E7EEF0</color>
+    <color name="category_bg">#DDF0D5</color>
+
 </resources>

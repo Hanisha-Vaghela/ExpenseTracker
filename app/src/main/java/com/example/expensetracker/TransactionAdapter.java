@@ -29,11 +29,12 @@ public class TransactionAdapter extends RecyclerView.Adapter<TransactionAdapter.
 
     public class ViewHolder extends RecyclerView.ViewHolder{
         ImageView icon;
-        TextView categoryName, amount;
+        TextView categoryName, subtitle, amount;
         public ViewHolder(@NonNull View itemView){
             super(itemView);
             icon = itemView.findViewById(R.id.imgCategory);
             categoryName = itemView.findViewById(R.id.item_transaction_txtCategory);
+            subtitle = itemView.findViewById(R.id.item_transaction_txtSubtitle);
             amount = itemView.findViewById(R.id.item_transaction_txtAmount);
 
         }
@@ -44,8 +45,20 @@ public class TransactionAdapter extends RecyclerView.Adapter<TransactionAdapter.
 
         TransactionList list = arrayList.get(position);
 
-        holder.icon.setImageResource(arrayList.get(position).getCategoryIcon());
-        holder.categoryName.setText(arrayList.get(position).getCategoryName());
+        try {
+            holder.icon.setImageResource(arrayList.get(position).getCategoryIcon());
+        } catch (android.content.res.Resources.NotFoundException e) {
+            holder.icon.setImageResource(R.drawable.ic_bills);
+        }
+        String name = list.name;
+        if (name != null && !name.trim().isEmpty()) {
+            holder.categoryName.setText(name);
+            holder.subtitle.setText(list.categoryName);
+            holder.subtitle.setVisibility(View.VISIBLE);
+        } else {
+            holder.categoryName.setText(list.categoryName);
+            holder.subtitle.setVisibility(View.GONE);
+        }
         holder.amount.setText(String.valueOf(arrayList.get(position).getAmount()));
 
         if(list.type.equals("Income")){

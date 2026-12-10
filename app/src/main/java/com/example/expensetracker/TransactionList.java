@@ -35,6 +35,6 @@ public class TransactionList {
     }
 
     int categoryIcon;
-    String categoryName, type;
+    String categoryName, type, name;
     double amount;
 }

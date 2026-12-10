@@ -41,6 +41,8 @@ public class Expense extends Navbar {
         String TransactionTable = "CREATE TABLE IF NOT EXISTS transactiontable(transactionid  INTEGER PRIMARY KEY AUTOINCREMENT,userid INTEGER , categoryid INTEGER, amount REAL,transactiontype VARCHAR(10) )";
         db.execSQL(TransactionTable);
 
+        TransactionDb.ensureNameColumn(db);
+
         arrayList = new ArrayList<>();
         recyclerExpense = findViewById(R.id.expense_recyclerExpense);
 
@@ -57,7 +59,8 @@ public class Expense extends Navbar {
                     "transactiontable.transactionid, " +
                     "transactiontable.amount, " +
                     "category.categoryname, " +
-                    "category.categoryicon " +
+                    "category.categoryicon, " +
+                    "transactiontable.transactionname " +
 
                     "FROM transactiontable " +
 
@@ -79,6 +82,7 @@ public class Expense extends Navbar {
                 List.amount = cursor.getDouble(1);
                 List.categoryName = cursor.getString(2);
                 List.categoryIcon = cursor.getInt(3);
+                List.name = cursor.getString(4);
                 arrayList.add(List);
             }
 

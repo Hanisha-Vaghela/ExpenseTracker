@@ -31,11 +31,12 @@ public class ExpenseAdapter extends RecyclerView.Adapter<ExpenseAdapter.ViewHold
 
     public class ViewHolder extends RecyclerView.ViewHolder{
         ImageView icon;
-        TextView categoryName, amount;
+        TextView categoryName, subtitle, amount;
         public ViewHolder(@NonNull View itemView){
             super(itemView);
             icon = itemView.findViewById(R.id.imgCategory);
             categoryName = itemView.findViewById(R.id.item_transaction_txtCategory);
+            subtitle = itemView.findViewById(R.id.item_transaction_txtSubtitle);
             amount = itemView.findViewById(R.id.item_transaction_txtAmount);
 
         }
@@ -43,8 +44,21 @@ public class ExpenseAdapter extends RecyclerView.Adapter<ExpenseAdapter.ViewHold
 
     @Override
     public void onBindViewHolder(@NonNull ExpenseAdapter.ViewHolder holder, int position) {
-        holder.icon.setImageResource(arrayList.get(position).getCategoryIcon());
-        holder.categoryName.setText(arrayList.get(position).getCategoryName());
+        try {
+            holder.icon.setImageResource(arrayList.get(position).getCategoryIcon());
+        } catch (android.content.res.Resources.NotFoundException e) {
+            holder.icon.setImageResource(R.drawable.ic_bills);
+        }
+        ExpenseList list = arrayList.get(position);
+        String name = list.name;
+        if (name != null && !name.trim().isEmpty()) {
+            holder.categoryName.setText(name);
+            holder.subtitle.setText(list.categoryName);
+            holder.subtitle.setVisibility(View.VISIBLE);
+        } else {
+            holder.categoryName.setText(list.categoryName);
+            holder.subtitle.setVisibility(View.GONE);
+        }
 
         if(type.equals("Income")){
             holder.amount.setTextColor(0xFF16835B);

@@ -26,6 +26,6 @@ public class ExpenseList {
     }
 
     int categoryIcon;
-    String categoryName;
+    String categoryName, name;
     double amount;
 }

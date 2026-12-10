@@ -16,7 +16,7 @@ import androidx.appcompat.app.AppCompatActivity;
 
 public class AddTransaction extends AppCompatActivity {
 
-    EditText amount;
+    EditText amount, etName;
     Spinner spType, spCategory, spPayment;
     Button btnsave;
     SQLiteDatabase db;
@@ -56,8 +56,10 @@ public class AddTransaction extends AppCompatActivity {
 
         // Adds the new column to your table without deleting old data
         addPaymentColumn();
+        TransactionDb.ensureNameColumn(db);
 
         amount = findViewById(R.id.addtransaction_amount);
+        etName = findViewById(R.id.addtransaction_name);
         spType = findViewById(R.id.addtransaction_type);
         spCategory = findViewById(R.id.addtransaction_category);
         spPayment = findViewById(R.id.addtransaction_payment);
@@ -72,8 +74,10 @@ public class AddTransaction extends AppCompatActivity {
             public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
                 if (types[position].equals("Income")) {
                     setDropdown(spCategory, incomeCategories);
+                    etName.setHint("Income name (e.g. Freelance project)");
                 } else {
                     setDropdown(spCategory, expenseCategories);
+                    etName.setHint("Expense name (e.g. Movie tickets)");
                 }
             }
 
@@ -154,6 +158,15 @@ public class AddTransaction extends AppCompatActivity {
             return;
         }
 
+        String name = etName.getText().toString().trim();
+
+        // "Others" has no clear meaning, so ask for a name there
+        if (spCategory.getSelectedItem().toString().equals("Others") && name.isEmpty()) {
+            etName.setError("Please write a name");
+            etName.requestFocus();
+            return;
+        }
+
         if (spPayment.getSelectedItemPosition() <= 0) {
             Toast.makeText(this, "Please Select Payment Mode", Toast.LENGTH_SHORT).show();
             return;
@@ -166,8 +179,8 @@ public class AddTransaction extends AppCompatActivity {
         int categoryid = getCategoryId(category);
         int userid = sp.getInt(ConstantSP.USERID, 0);
 
-        db.execSQL("INSERT INTO transactiontable(userid,categoryid,amount,transactiontype,paymentmode) VALUES(?,?,?,?,?)",
-                new Object[]{userid, categoryid, amountnum, type, paymentMode});
+        db.execSQL("INSERT INTO transactiontable(userid,categoryid,amount,transactiontype,paymentmode,transactionname) VALUES(?,?,?,?,?,?)",
+                new Object[]{userid, categoryid, amountnum, type, paymentMode, name});
 
         finish();
     }

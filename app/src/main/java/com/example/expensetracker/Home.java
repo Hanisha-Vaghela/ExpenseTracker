@@ -50,6 +50,8 @@ public class Home extends Navbar {
         String TransactionTable = "CREATE TABLE IF NOT EXISTS transactiontable(transactionid  INTEGER PRIMARY KEY AUTOINCREMENT,userid INTEGER , categoryid INTEGER, amount REAL,transactiontype VARCHAR(10) )";
         db.execSQL(TransactionTable);
 
+        TransactionDb.ensureNameColumn(db);
+
         transactionRV = findViewById(R.id.recyclerTransactions);
         ImageButton = findViewById(R.id.btnAddTransaction);
         income = findViewById(R.id.btnIncome);
@@ -67,15 +69,30 @@ public class Home extends Navbar {
             startActivity(new Intent(this, AddTransaction.class));
         });
 
+        // Icon ids change whenever resources change, so refresh them on every start
         for(int i=0; i< nameArray.length;i++){
-            String checkCategory = "SELECT * FROM category WHERE categoryname = '"+nameArray[i]+"' ";
-            Cursor cursor = db.rawQuery(checkCategory,null);
+            Cursor cursor = db.rawQuery("SELECT categoryid FROM category WHERE categoryname = ?",
+                    new String[]{nameArray[i]});
 
             if(cursor.getCount()==0){
-                String insertCategory = "INSERT INTO category VALUES(NULL, '"+nameArray[i]+"', '"+imageArray[i]+"')";
-                db.execSQL(insertCategory);
+                db.execSQL("INSERT INTO category(categoryname, categoryicon) VALUES(?, ?)",
+                        new Object[]{nameArray[i], imageArray[i]});
+            } else {
+                db.execSQL("UPDATE category SET categoryicon = ? WHERE categoryname = ?",
+                        new Object[]{imageArray[i], nameArray[i]});
             }
+            cursor.close();
         }
+
+        // Categories not in the list above (Bonus, Freelance, ...) use the default icon
+        StringBuilder marks = new StringBuilder();
+        Object[] args = new Object[nameArray.length + 1];
+        args[0] = R.drawable.ic_bills;
+        for (int i = 0; i < nameArray.length; i++) {
+            marks.append(i == 0 ? "?" : ",?");
+            args[i + 1] = nameArray[i];
+        }
+        db.execSQL("UPDATE category SET categoryicon = ? WHERE categoryname NOT IN (" + marks + ")", args);
 
         arrayList = new ArrayList<>();
         transactionRV.setLayoutManager(new LinearLayoutManager(this));
@@ -92,7 +109,8 @@ public class Home extends Navbar {
                     "transactiontable.amount, " +
                     "transactiontable.transactiontype, " +
                     "category.categoryname, " +
-                    "category.categoryicon " +
+                    "category.categoryicon, " +
+                    "transactiontable.transactionname " +
 
                     "FROM transactiontable " +
 
@@ -115,6 +133,7 @@ public class Home extends Navbar {
                 List.type = cursor.getString(2);
                 List.categoryName = cursor.getString(3);
                 List.categoryIcon = cursor.getInt(4);
+                List.name = cursor.getString(5);
                 arrayList.add(List);
             }
 
